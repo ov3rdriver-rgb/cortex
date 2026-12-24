@@ -66,7 +66,7 @@ jobs:
         shell: bash
         run: |
           curl -sSfLO "https://github.com/Tracktion/pluginval/releases/download/${PLUGINVAL_VERSION}/${{ matrix.pluginval_zip }}"
-          unzip -q ${{ matrix.pluginval_zip }}
+          tar -xf ${{ matrix.pluginval_zip }}   # bsdtar reads zips; the Windows image no longer ships unzip
           for name in "Cortex" "Cortex Instrument"; do
             VST3=$(find build -type d -name "$name.vst3" -path "*VST3*" | head -1)
             echo "Validating $VST3"

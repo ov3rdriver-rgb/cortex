@@ -29,11 +29,13 @@ jobs:
             cmake_args: -G Ninja -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
             pluginval_zip: pluginval_macOS.zip
             pluginval_bin: pluginval.app/Contents/MacOS/pluginval
+            unzip: unzip -q
           - name: Windows
             os: windows-latest
             cmake_args: -A x64   # default generator = whichever Visual Studio the image has
             pluginval_zip: pluginval_Windows.zip
             pluginval_bin: pluginval.exe
+            unzip: 7z x -y -bso0   # the image's Git Bash has neither unzip nor bsdtar; 7-Zip is on PATH
 
     steps:
       - uses: actions/checkout@v4
@@ -66,7 +68,7 @@ jobs:
         shell: bash
         run: |
           curl -sSfLO "https://github.com/Tracktion/pluginval/releases/download/${PLUGINVAL_VERSION}/${{ matrix.pluginval_zip }}"
-          unzip -q ${{ matrix.pluginval_zip }}
+          ${{ matrix.unzip }} ${{ matrix.pluginval_zip }}
           for name in "Cortex" "Cortex Instrument"; do
             VST3=$(find build -type d -name "$name.vst3" -path "*VST3*" | head -1)
             echo "Validating $VST3"
